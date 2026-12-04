@@ -17,7 +17,7 @@
     ),
     linear-gradient(145deg, #0b0615 0%, #1f0b42 48%, #0d061c 100%);
   color: #ffffff;
-  padding: clamp(3.5rem, 7.5vh, 6rem) 0 clamp(4.5rem, 9vh, 7rem);
+  padding: clamp(5.5rem, 11vh, 8.5rem) 0 clamp(6rem, 12vh, 9.25rem);
   border-top: 1px solid rgba(167, 139, 250, 0.14);
   overflow: clip;
 }

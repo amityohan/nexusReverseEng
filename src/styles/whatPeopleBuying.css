@@ -6,7 +6,7 @@
   width: 100%;
   background-color: #f5f3ef;
   color: #0b0b0e;
-  padding: clamp(2.5rem, 5.5vh, 4.25rem) 0 clamp(4rem, 8vh, 6rem);
+  padding: clamp(5rem, 10vh, 8rem) 0 clamp(6rem, 12vh, 9rem);
 }
 
 .buying-inner {

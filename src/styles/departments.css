@@ -3,7 +3,7 @@
   width: 100%;
   background-color: #f5f3ef;
   color: #101014;
-  padding: clamp(4.25rem, 8.5vh, 6.75rem) 0 clamp(4.75rem, 9.5vh, 7.5rem);
+  padding: clamp(5.5rem, 11vh, 8.5rem) 0 clamp(6rem, 12vh, 9.25rem);
 }
 
 .departments-inner {

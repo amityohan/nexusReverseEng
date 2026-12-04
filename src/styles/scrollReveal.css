@@ -9,7 +9,7 @@
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(3.5rem, 7vh, 5.5rem) var(--container-pad) clamp(3.5rem, 7vh, 5rem);
+  padding: clamp(5.5rem, 11vh, 8.5rem) var(--container-pad) clamp(5.5rem, 11vh, 8rem);
 }
 
 /* Top-left WHY NEXORA eyebrow with thin purple line */

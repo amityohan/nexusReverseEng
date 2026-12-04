@@ -1,0 +1,105 @@
+/* =========================================================
+   AUTHORIZED PARTNERS MARQUEE — MATCHING authorizedpartners.jpeg
+   ========================================================= */
+.partners-section {
+  width: 100%;
+  background-color: #f5f3ef;
+  padding: clamp(4.75rem, 9.5vh, 7.5rem) 0 clamp(5.25rem, 10.5vh, 8rem);
+  overflow: hidden;
+}
+
+.partners-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--container-pad);
+}
+
+.partners-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(2rem, 4.5vh, 3.25rem);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c3aed;
+}
+
+.partners-eyebrow-line {
+  width: 46px;
+  height: 1px;
+  background-color: rgba(124, 58, 237, 0.35);
+}
+
+/* Seamless Right-to-Left Marquee */
+.partners-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 0.6rem;
+}
+
+.partners-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.partners-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: clamp(3rem, 6vw, 5.5rem);
+  padding-inline-end: clamp(3rem, 6vw, 5.5rem);
+}
+
+/* Very light hollow outline by default -> fills solid electric purple on hover */
+.partner-wordmark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 5.6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.1px rgba(139, 92, 246, 0.26);
+  user-select: none;
+  cursor: pointer;
+  transition:
+    color 260ms var(--ease-smooth),
+    -webkit-text-fill-color 260ms var(--ease-smooth),
+    -webkit-text-stroke-color 260ms var(--ease-smooth),
+    transform 300ms var(--ease-out-expo),
+    filter 280ms ease;
+}
+
+.partner-wordmark:hover {
+  color: #5b21b6;
+  -webkit-text-fill-color: #5b21b6;
+  -webkit-text-stroke-color: #5b21b6;
+  transform: scale(1.05);
+  filter: drop-shadow(0 8px 22px rgba(109, 40, 217, 0.28));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .partners-track {
+    animation: partners-rtl 30s linear infinite;
+  }
+
+  .partners-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes partners-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

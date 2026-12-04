@@ -4,7 +4,7 @@
 .launch-offer-section {
   width: 100%;
   background-color: #f5f3ef;
-  padding: clamp(2.5rem, 5.5vh, 4.25rem) 0 clamp(1.5rem, 3.5vh, 2.5rem);
+  padding: clamp(5.5rem, 11vh, 8.5rem) 0 clamp(4.5rem, 9vh, 7rem);
 }
 
 .launch-offer-inner {

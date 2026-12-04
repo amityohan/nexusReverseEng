@@ -6,7 +6,7 @@
   width: 100%;
   background-color: #f5f3ef;
   color: #0b0b0e;
-  padding: clamp(3.5rem, 7.5vh, 5.75rem) 0 clamp(4.5rem, 9.5vh, 7.5rem);
+  padding: clamp(5.5rem, 11vh, 8.5rem) 0 clamp(6.5rem, 13vh, 9.75rem);
 }
 
 .reviews-inner {

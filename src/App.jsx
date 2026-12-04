@@ -10,12 +10,14 @@ import DepartmentsSection from './components/DepartmentsSection';
 import WhatPeopleBuyingSection from './components/WhatPeopleBuyingSection';
 import SpotlightSection from './components/SpotlightSection';
 import LaunchOfferBanner from './components/LaunchOfferBanner';
+import AuthorizedPartners from './components/AuthorizedPartners';
 import ReviewsSection from './components/ReviewsSection';
 import Footer from './components/Footer';
 import CataloguePage from './components/catalogue/CataloguePage';
 import ProductDetailPage from './components/catalogue/ProductDetailPage';
 import CartPage from './components/catalogue/CartPage';
 import AuthPage from './components/AuthPage';
+import PCBuilderPage from './components/pcbuilder/PCBuilderPage';
 import CartDrawer from './components/catalogue/CartDrawer';
 import WishlistDrawer from './components/catalogue/WishlistDrawer';
 import ToastNotification from './components/catalogue/ToastNotification';
@@ -48,6 +50,7 @@ export default function App() {
   const isLoginPage = /^\/login\/?$/i.test(pathname);
   const isSignupPage = /^\/signup\/?$/i.test(pathname);
   const isAuthPage = isLoginPage || isSignupPage;
+  const isPCBuilderPage = /^\/pc-builder\/?$/i.test(pathname);
   const total = CATEGORIES.length;
   const activeCategoryIndex = ((rotationStep % total) + total) % total;
 
@@ -124,7 +127,8 @@ export default function App() {
           Boolean(activeCatalogueId) ||
           Boolean(activeProductId) ||
           isCartPage ||
-          isAuthPage
+          isAuthPage ||
+          isPCBuilderPage
         }
         shopOpen={shopOpen}
         onSetShopOpen={setShopOpen}
@@ -138,7 +142,9 @@ export default function App() {
       />
 
       <main>
-        {isAuthPage ? (
+        {isPCBuilderPage ? (
+          <PCBuilderPage onNavigate={navigate} />
+        ) : isAuthPage ? (
           <AuthPage initialMode={isSignupPage ? 'signup' : 'signin'} />
         ) : activeProductId ? (
           <ProductDetailPage
@@ -181,6 +187,8 @@ export default function App() {
             <SpotlightSection onNavigate={navigate} />
 
             <LaunchOfferBanner onNavigate={navigate} />
+
+            <AuthorizedPartners />
 
             <ReviewsSection />
           </>

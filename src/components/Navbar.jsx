@@ -170,12 +170,12 @@ export default function Navbar({
               New In
             </a>
             <a
-              href="/shop/laptops"
+              href="/pc-builder"
               className="nav-link"
               onPointerEnter={() => onSetShopOpen(false)}
               onClick={(e) => {
                 e.preventDefault();
-                handleOpenCategory(1);
+                onNavigate('/pc-builder');
               }}
             >
               PC Builder
@@ -361,11 +361,11 @@ export default function Navbar({
               New In
             </a>
             <a
-              href="/shop/laptops"
+              href="/pc-builder"
               onClick={(e) => {
                 e.preventDefault();
                 setMobileMenuOpen(false);
-                handleOpenCategory(1);
+                onNavigate('/pc-builder');
               }}
             >
               PC Builder
