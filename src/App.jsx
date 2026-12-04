@@ -10,6 +10,7 @@ import DepartmentsSection from './components/DepartmentsSection';
 import WhatPeopleBuyingSection from './components/WhatPeopleBuyingSection';
 import SpotlightSection from './components/SpotlightSection';
 import LaunchOfferBanner from './components/LaunchOfferBanner';
+import TrustGridSection from './components/TrustGridSection';
 import AuthorizedPartners from './components/AuthorizedPartners';
 import ReviewsSection from './components/ReviewsSection';
 import Footer from './components/Footer';
@@ -187,6 +188,8 @@ export default function App() {
             <SpotlightSection onNavigate={navigate} />
 
             <LaunchOfferBanner onNavigate={navigate} />
+
+            <TrustGridSection />
 
             <AuthorizedPartners />
 

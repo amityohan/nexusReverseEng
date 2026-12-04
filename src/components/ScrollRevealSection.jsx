@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import '../styles/scrollReveal.css';
 
 const STATEMENT_WORDS =
-  'We carry fewer devices than a marketplace -- on purpose. Every one is sourced from the brand, checked against its serial, and shipped sealed with the full warranty. Less scrolling. More certainty'.split(
+  'We carry fewer devices than a marketplace — on purpose. Every one is sourced from the brand, checked against its serial, and shipped sealed with the full warranty. Less scrolling. More certainty'.split(
     ' '
   );
 

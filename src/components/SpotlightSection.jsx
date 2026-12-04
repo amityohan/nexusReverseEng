@@ -119,7 +119,7 @@ export default function SpotlightSection({ onNavigate }) {
           </h2>
 
           <p className="spotlight-description">
-            The devices our team reaches for first. Scroll to move through them --each opens with full specs and live stock.
+            The devices our team reaches for first. Scroll to move through them — each opens with full specs and live stock.
           </p>
 
           <div className="spotlight-nav-controls">
