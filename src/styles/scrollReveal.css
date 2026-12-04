@@ -1,0 +1,102 @@
+.scroll-reveal-section {
+  position: relative;
+  min-height: 155svh;
+  background:
+    radial-gradient(
+      ellipse 70% 45% at 50% 15%,
+      rgba(91, 33, 182, 0.14),
+      transparent 70%
+    ),
+    var(--bg-deep);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.scroll-reveal-sticky {
+  position: sticky;
+  top: var(--navbar-height);
+  min-height: calc(100svh - var(--navbar-height));
+  display: flex;
+  align-items: center;
+}
+
+.scroll-reveal-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 6rem) var(--container-pad);
+}
+
+.scroll-reveal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(1.5rem, 3.2vh, 2.4rem);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--purple-lavender);
+}
+
+.scroll-reveal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--purple-electric);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.75);
+}
+
+.scroll-reveal-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.85vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  max-width: 24ch;
+}
+
+.reveal-word {
+  display: inline;
+  color: #ffffff;
+  transition: opacity 0.15s linear;
+}
+
+.reveal-word.is-accent {
+  color: var(--purple-lavender);
+}
+
+/* Native CSS Scroll-Driven Animation (Baseline Newly Available, gated with @supports + reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes word-illuminate {
+      from {
+        opacity: 0.22;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .scroll-reveal-section {
+      view-timeline: --vision-reveal block;
+    }
+
+    .reveal-word {
+      animation: word-illuminate auto linear both;
+      animation-timeline: --vision-reveal;
+      animation-range: contain var(--word-start) contain var(--word-end);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .scroll-reveal-section {
+    min-height: 125svh;
+  }
+
+  .scroll-reveal-text {
+    font-size: clamp(1.45rem, 6vw, 2.25rem);
+    max-width: 100%;
+  }
+}

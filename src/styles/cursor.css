@@ -1,0 +1,101 @@
+.nexora-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.nexora-cursor-dot,
+.nexora-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.nexora-cursor-dot[data-visible='true'],
+.nexora-cursor-ring[data-visible='true'] {
+  opacity: 1;
+}
+
+/* Inner solid purple dot with crisp contrast against both dark and white backgrounds */
+.nexora-cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+  background-color: var(--purple-electric);
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.45),
+    0 0 10px rgba(124, 58, 237, 0.75);
+  transition:
+    opacity 0.2s ease,
+    width 0.2s var(--ease-smooth),
+    height 0.2s var(--ease-smooth),
+    margin 0.2s var(--ease-smooth),
+    background-color 0.2s ease;
+}
+
+.nexora-cursor-dot[data-state='interactive'] {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  background-color: var(--purple-lavender);
+}
+
+/* Outer delayed circular outline */
+.nexora-cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border: 1.5px solid rgba(124, 58, 237, 0.85);
+  background-color: rgba(124, 58, 237, 0.06);
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.25),
+    0 0 16px rgba(124, 58, 237, 0.22);
+  transition:
+    opacity 0.2s ease,
+    width 0.28s var(--ease-out-expo),
+    height 0.28s var(--ease-out-expo),
+    margin 0.28s var(--ease-out-expo),
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.nexora-cursor-ring[data-state='interactive'] {
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-color: var(--purple-electric);
+  background-color: rgba(124, 58, 237, 0.14);
+}
+
+.nexora-cursor-ring[data-state='drag'] {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: var(--purple-lavender);
+  background-color: rgba(124, 58, 237, 0.12);
+}
+
+.nexora-cursor-ring[data-pressed='true'] {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  background-color: rgba(124, 58, 237, 0.22);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .nexora-cursor-layer {
+    display: none;
+  }
+}
