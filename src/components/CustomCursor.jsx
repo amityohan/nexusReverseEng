@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import '../styles/cursor.css';
 
 const INTERACTIVE_SELECTOR =
-  'a, button, input, [role="button"], [data-cursor="interactive"]';
+  'a, button, input, select, [role="button"], [data-cursor="interactive"]';
+const VIEW_SELECTOR = '[data-cursor="view"]';
 const DRAG_SELECTOR = '[data-cursor="drag"]';
 
 export default function CustomCursor() {
@@ -56,13 +57,22 @@ export default function CustomCursor() {
       }
 
       const target = e.target;
-      const isInteractive =
-        target instanceof Element && Boolean(target.closest(INTERACTIVE_SELECTOR));
-      const isDrag =
-        target instanceof Element && Boolean(target.closest(DRAG_SELECTOR));
+      let state = 'default';
+
+      if (target instanceof Element) {
+        const viewEl = target.closest(VIEW_SELECTOR);
+        const actionBtn = target.closest('button:not([data-cursor="view"]), a:not([data-cursor="view"])');
+        // Show "VIEW" circle when hovering a product item, unless directly over an inner action button (like + or heart)
+        if (viewEl && (!actionBtn || !viewEl.contains(actionBtn) || actionBtn === viewEl)) {
+          state = 'view';
+        } else if (target.closest(DRAG_SELECTOR)) {
+          state = 'drag';
+        } else if (target.closest(INTERACTIVE_SELECTOR)) {
+          state = 'interactive';
+        }
+      }
 
       if (ringRef.current && dotRef.current) {
-        const state = isDrag ? 'drag' : isInteractive ? 'interactive' : 'default';
         ringRef.current.dataset.state = state;
         dotRef.current.dataset.state = state;
       }
@@ -82,7 +92,7 @@ export default function CustomCursor() {
     };
 
     const animateRing = () => {
-      const ease = 0.14;
+      const ease = 0.16;
       ringX += (mouseX - ringX) * ease;
       ringY += (mouseY - ringY) * ease;
 
@@ -118,7 +128,9 @@ export default function CustomCursor() {
         data-visible="false"
         data-state="default"
         data-pressed="false"
-      />
+      >
+        <span className="nexora-cursor-view-text">VIEW</span>
+      </div>
       <div
         ref={dotRef}
         className="nexora-cursor-dot"

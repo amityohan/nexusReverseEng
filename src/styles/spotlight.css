@@ -1,0 +1,391 @@
+/* =========================================================
+   SPOTLIGHT SECTION ("Built to be held.") — HOMEPAGE
+   ========================================================= */
+.spotlight-section {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 78% 22%,
+      rgba(124, 58, 237, 0.34),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 48% 55% at 15% 80%,
+      rgba(91, 33, 182, 0.28),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #0b0615 0%, #1f0b42 48%, #0d061c 100%);
+  color: #ffffff;
+  padding: clamp(3.5rem, 7.5vh, 6rem) 0 clamp(4.5rem, 9vh, 7rem);
+  border-top: 1px solid rgba(167, 139, 250, 0.14);
+  overflow: clip;
+}
+
+.spotlight-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline-start: var(--container-pad);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.42fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+/* LEFT COLUMN */
+.spotlight-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-inline-end: 0.5rem;
+}
+
+.spotlight-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.spotlight-eyebrow-line {
+  width: 46px;
+  height: 1px;
+  background-color: rgba(196, 181, 253, 0.45);
+}
+
+.spotlight-heading {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: clamp(2.85rem, 4.9vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(2rem, 4.5vh, 3.5rem);
+}
+
+.spotlight-heading-plain {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.spotlight-heading-italic {
+  font-style: italic;
+  font-weight: 600;
+  color: #a78bfa;
+}
+
+.spotlight-description {
+  font-size: clamp(0.96rem, 1.15vw, 1.08rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 34ch;
+  margin-bottom: 1.75rem;
+}
+
+.spotlight-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.spotlight-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s var(--ease-smooth);
+}
+
+.spotlight-nav-btn:hover {
+  background-color: var(--purple-electric);
+  border-color: var(--purple-electric);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* RIGHT COLUMN — HORIZONTAL SCROLLING CARDS */
+.spotlight-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 0.85rem var(--container-pad) 1.25rem 0.25rem;
+  scrollbar-width: none;
+}
+
+.spotlight-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* DARK PURPLE GRADIENT SPOTLIGHT CARD */
+.spotlight-card {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 clamp(320px, 34vw, 430px);
+  min-height: 430px;
+  scroll-snap-align: start;
+  border-radius: 28px;
+  padding: 1.5rem 1.6rem 1.65rem;
+  background:
+    radial-gradient(
+      circle at 80% 18%,
+      rgba(124, 58, 237, 0.28),
+      transparent 55%
+    ),
+    rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  color: #ffffff;
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  box-shadow:
+    0 18px 42px rgba(20, 9, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 400ms var(--ease-out-expo),
+    box-shadow 400ms var(--ease-smooth),
+    border-color 350ms ease;
+}
+
+.spotlight-card:hover {
+  z-index: 5;
+  transform: translateY(-5px) scale(1.028);
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow:
+    0 26px 56px rgba(20, 9, 42, 0.34),
+    0 0 34px rgba(124, 58, 237, 0.35);
+}
+
+.spotlight-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.spotlight-card-num {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.spotlight-card-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Live working countdown timer pill */
+.spotlight-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  background-color: rgba(8, 8, 14, 0.46);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.spotlight-timer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #a78bfa;
+  box-shadow: 0 0 8px #a78bfa;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight-timer-dot {
+    animation: timer-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes timer-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.spotlight-cat-pill {
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Product image inside spotlight card */
+.spotlight-card-media {
+  height: 175px;
+  margin-block: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.spotlight-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(1);
+  transition: transform 500ms var(--ease-out-expo);
+  filter: drop-shadow(0 16px 24px rgba(8, 4, 20, 0.55));
+}
+
+.spotlight-card:hover .spotlight-card-img {
+  transform: scale(1.08);
+}
+
+/* Card bottom info */
+.spotlight-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.spotlight-card-brand {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(221, 214, 254, 0.86);
+}
+
+.spotlight-card-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.spotlight-spec-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-block: 0.25rem 0.55rem;
+}
+
+.spotlight-spec-pill {
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+
+.spotlight-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.15rem;
+}
+
+.spotlight-price {
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.spotlight-arrow-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #0b0b0e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    transform 0.34s var(--ease-out-expo),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.spotlight-arrow-circle svg {
+  transition: transform 0.34s var(--ease-out-expo);
+}
+
+.spotlight-card:hover .spotlight-arrow-circle {
+  transform: scale(1.06);
+  background-color: #ede9fe;
+  color: #4c1d95;
+}
+
+.spotlight-card:hover .spotlight-arrow-circle svg {
+  transform: translateX(3px);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .spotlight-inner {
+    grid-template-columns: 1fr;
+    padding-inline: var(--container-pad);
+    gap: 2rem;
+  }
+
+  .spotlight-track {
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .spotlight-card {
+    flex: 0 0 86vw;
+    min-height: 390px;
+    padding: 1.25rem;
+  }
+}

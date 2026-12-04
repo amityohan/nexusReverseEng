@@ -1,0 +1,304 @@
+/* =========================================================
+   GLOBAL FOOTER — MATCHING footer.png
+   ========================================================= */
+.site-footer {
+  --wordmark-grey: 0%;
+  width: 100%;
+  background-color: #080808;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--container-pad);
+}
+
+/* TOP BAND — THE DROP */
+.footer-drop-band {
+  padding: clamp(2.75rem, 6vh, 4.5rem) 0 clamp(2.75rem, 6vh, 4.25rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: clamp(1.75rem, 3.8vh, 2.75rem);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c3aed;
+}
+
+.footer-eyebrow-line {
+  width: 46px;
+  height: 1px;
+  background-color: rgba(124, 58, 237, 0.45);
+}
+
+.footer-drop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.footer-drop-heading {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.footer-drop-italic {
+  font-style: italic;
+  font-weight: 500;
+  color: #a1a1aa;
+}
+
+.footer-drop-form-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-drop-form {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 0.55rem;
+  transition: border-color 0.25s ease;
+}
+
+.footer-drop-form:focus-within {
+  border-bottom-color: var(--purple-lavender);
+}
+
+.footer-email-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+}
+
+.footer-email-input::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-email-submit {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--purple-lavender);
+  padding-left: 0.75rem;
+  transition: color 0.2s ease, transform 0.2s var(--ease-smooth);
+}
+
+.footer-email-submit:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.footer-drop-note {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.45;
+}
+
+/* MIDDLE BAND — CONTACT & COLUMNS */
+.footer-main-band {
+  padding-top: clamp(2.5rem, 5vh, 3.5rem);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.45fr) repeat(3, minmax(120px, 0.75fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.footer-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.45rem;
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.footer-contact-icon {
+  color: #7c3aed;
+  flex-shrink: 0;
+}
+
+.footer-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-socials a {
+  color: #ffffff;
+  opacity: 0.88;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s var(--ease-smooth);
+}
+
+.footer-socials a:hover {
+  color: var(--purple-lavender);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  margin-bottom: 0.85rem;
+}
+
+.footer-link-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-link-col a,
+.footer-link-col button {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s ease;
+}
+
+.footer-link-col a:hover,
+.footer-link-col button:hover {
+  color: var(--purple-lavender);
+}
+
+/* GIANT SCROLL-REACTIVE "nexora" WORDMARK (WHITE -> GREY AS YOU SCROLL) */
+.footer-wordmark-wrap {
+  display: flex;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vh, 2.25rem) 0 clamp(0.75rem, 2vh, 1.5rem);
+  overflow: hidden;
+  user-select: none;
+}
+
+.footer-wordmark {
+  font-family: var(--font-sans);
+  font-size: clamp(4.2rem, 15.5vw, 13.5rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  background: linear-gradient(
+    to top,
+    #4c525c 0%,
+    #4c525c var(--wordmark-grey, 0%),
+    #ffffff var(--wordmark-grey, 0%),
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* BOTTOM LEGAL BAR */
+.footer-bottom-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-block: 1.15rem;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-copyright {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s ease;
+}
+
+.footer-back-top:hover {
+  color: var(--purple-lavender);
+}
+
+.footer-back-top-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #080808;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.25s var(--ease-out-expo);
+}
+
+.footer-back-top:hover .footer-back-top-circle {
+  background-color: var(--purple-electric);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-drop-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-contact-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+}

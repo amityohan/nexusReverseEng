@@ -48,7 +48,11 @@
   background-color: var(--purple-lavender);
 }
 
-/* Outer delayed circular outline */
+.nexora-cursor-dot[data-state='view'] {
+  opacity: 0 !important;
+}
+
+/* Outer delayed circular outline -> morphs into full purple VIEW circle over items */
 .nexora-cursor-ring {
   width: 34px;
   height: 34px;
@@ -59,13 +63,30 @@
   box-shadow:
     0 0 0 1px rgba(167, 139, 250, 0.25),
     0 0 16px rgba(124, 58, 237, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition:
     opacity 0.2s ease,
-    width 0.28s var(--ease-out-expo),
-    height 0.28s var(--ease-out-expo),
-    margin 0.28s var(--ease-out-expo),
+    width 0.3s var(--ease-out-expo),
+    height 0.3s var(--ease-out-expo),
+    margin 0.3s var(--ease-out-expo),
     border-color 0.24s ease,
-    background-color 0.24s ease;
+    background-color 0.24s ease,
+    box-shadow 0.26s ease;
+}
+
+.nexora-cursor-view-text {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.2s ease,
+    transform 0.28s var(--ease-out-expo);
 }
 
 .nexora-cursor-ring[data-state='interactive'] {
@@ -86,12 +107,38 @@
   background-color: rgba(124, 58, 237, 0.12);
 }
 
+/* Full colored purple circle with "VIEW" text over product items */
+.nexora-cursor-ring[data-state='view'] {
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  border-color: #7c3aed;
+  background-color: #7c3aed;
+  box-shadow:
+    0 12px 28px rgba(124, 58, 237, 0.45),
+    0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.nexora-cursor-ring[data-state='view'] .nexora-cursor-view-text {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .nexora-cursor-ring[data-pressed='true'] {
   width: 28px;
   height: 28px;
   margin-left: -14px;
   margin-top: -14px;
   background-color: rgba(124, 58, 237, 0.22);
+}
+
+.nexora-cursor-ring[data-state='view'][data-pressed='true'] {
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  background-color: #5b21b6;
 }
 
 @media (hover: none), (pointer: coarse) {

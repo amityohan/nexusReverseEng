@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES } from '../data/categories';
+import { useStore } from '../context/StoreContext';
 import ShopDropdown from './ShopDropdown';
 import '../styles/navbar.css';
 
@@ -9,9 +10,12 @@ export default function Navbar({
   onSetShopOpen,
   activeCategoryIndex,
   onSelectCategory,
+  onNavigate,
+  searchValue,
+  onSearchChange,
 }) {
+  const { cartCount, wishlistCount, setCartOpen, setWishlistOpen } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState('');
   const headerRef = useRef(null);
   const closeTimeoutRef = useRef(null);
 
@@ -72,15 +76,24 @@ export default function Navbar({
     e.preventDefault();
     const query = searchValue.trim().toLowerCase();
     if (!query) return;
-    const matchIndex = CATEGORIES.findIndex(
+    const matchCategory = CATEGORIES.find(
       (cat) =>
         cat.name.toLowerCase().includes(query) ||
         cat.productName.toLowerCase().includes(query) ||
         cat.description.toLowerCase().includes(query)
     );
-    if (matchIndex !== -1) {
-      onSelectCategory(matchIndex);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (matchCategory) {
+      onNavigate(`/shop/${matchCategory.id}`);
+    } else {
+      onNavigate('/shop/smartphones');
+    }
+  };
+
+  const handleOpenCategory = (idx) => {
+    const cat = CATEGORIES[idx];
+    onSelectCategory(idx);
+    if (cat) {
+      onNavigate(`/shop/${cat.id}`);
     }
   };
 
@@ -96,12 +109,14 @@ export default function Navbar({
         {/* LEFT SECTION */}
         <div className="navbar-left">
           <a
-            href="#hero"
+            href="/"
             className="nexora-brand"
             aria-label="Nexora Home"
-            onClick={() => {
+            onClick={(e) => {
+              e.preventDefault();
               onSetShopOpen(false);
               setMobileMenuOpen(false);
+              onNavigate('/');
             }}
           >
             <span className="nexora-logo-box" aria-hidden="true">
@@ -144,25 +159,35 @@ export default function Navbar({
             </div>
 
             <a
-              href="#hero"
+              href="/shop/smartphones"
               className="nav-link"
               onPointerEnter={() => onSetShopOpen(false)}
-              onClick={() => onSelectCategory(0)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleOpenCategory(0);
+              }}
             >
               New In
             </a>
             <a
-              href="#vision"
+              href="/shop/laptops"
               className="nav-link"
               onPointerEnter={() => onSetShopOpen(false)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleOpenCategory(1);
+              }}
             >
               PC Builder
             </a>
             <a
-              href="#hero"
+              href="/shop/accessories"
               className="nav-link"
               onPointerEnter={() => onSetShopOpen(false)}
-              onClick={() => onSelectCategory(5)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleOpenCategory(5);
+              }}
             >
               Offers
             </a>
@@ -201,7 +226,7 @@ export default function Navbar({
             <input
               type="search"
               value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
+              onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search devices, brands..."
               aria-label="Search devices, brands"
               className="navbar-search-input"
@@ -211,8 +236,9 @@ export default function Navbar({
           <button
             type="button"
             className="nav-icon-btn"
-            aria-label="Wishlist"
+            aria-label={`Wishlist (${wishlistCount} saved)`}
             title="Wishlist"
+            onClick={() => setWishlistOpen(true)}
           >
             <svg
               width="20"
@@ -229,13 +255,19 @@ export default function Navbar({
                 strokeLinejoin="round"
               />
             </svg>
+            {wishlistCount > 0 && (
+              <span className="nav-icon-badge" aria-hidden="true">
+                {wishlistCount}
+              </span>
+            )}
           </button>
 
           <button
             type="button"
             className="nav-icon-btn"
-            aria-label="Shopping bag"
-            title="Shopping bag"
+            aria-label={`Shopping bag (${cartCount} items)`}
+            title="Shopping Cart"
+            onClick={() => onNavigate('/cart')}
           >
             <svg
               width="20"
@@ -257,9 +289,18 @@ export default function Navbar({
                 strokeLinecap="round"
               />
             </svg>
+            {cartCount > 0 && (
+              <span className="nav-icon-badge" aria-hidden="true">
+                {cartCount}
+              </span>
+            )}
           </button>
 
-          <button type="button" className="nav-signin-btn">
+          <button
+            type="button"
+            className="nav-signin-btn"
+            onClick={() => onNavigate('/login')}
+          >
             <span className="nav-signin-fill" aria-hidden="true" />
             <span className="nav-signin-label">Sign In</span>
           </button>
@@ -298,7 +339,7 @@ export default function Navbar({
       <ShopDropdown
         isOpen={shopOpen}
         activeCategoryIndex={activeCategoryIndex}
-        onSelectCategory={onSelectCategory}
+        onSelectCategory={handleOpenCategory}
         onClose={() => onSetShopOpen(false)}
       />
 
@@ -309,13 +350,34 @@ export default function Navbar({
       >
         <div className="mobile-drawer-inner">
           <div className="mobile-nav-links">
-            <a href="#hero" onClick={() => setMobileMenuOpen(false)}>
+            <a
+              href="/shop/smartphones"
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                handleOpenCategory(0);
+              }}
+            >
               New In
             </a>
-            <a href="#vision" onClick={() => setMobileMenuOpen(false)}>
+            <a
+              href="/shop/laptops"
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                handleOpenCategory(1);
+              }}
+            >
               PC Builder
             </a>
-            <a href="#hero" onClick={() => setMobileMenuOpen(false)}>
+            <a
+              href="/shop/accessories"
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                handleOpenCategory(5);
+              }}
+            >
               Offers
             </a>
           </div>
@@ -329,7 +391,7 @@ export default function Navbar({
                   type="button"
                   className={`mobile-cat-btn ${idx === activeCategoryIndex ? 'is-active' : ''}`}
                   onClick={() => {
-                    onSelectCategory(idx);
+                    handleOpenCategory(idx);
                     setMobileMenuOpen(false);
                   }}
                 >

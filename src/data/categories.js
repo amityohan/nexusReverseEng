@@ -9,8 +9,9 @@ export const CATEGORIES = [
     headingLine1After: 'IN',
     headingLine2: 'YOUR HAND',
     description: 'Titanium craft, edge-to-edge clarity and flagship speed',
-    ctaLabel: 'Shop Smartphones',
+    ctaLabel: 'Shop Phones',
     image: '/images/smartphones.jpg',
+    heroImage: '/images/smartphones.jpg',
     theme: {
       name: 'Electric Blue',
       primary: '#3B82F6',
@@ -34,7 +35,8 @@ export const CATEGORIES = [
     headingLine2: 'COMPROMISE',
     description: 'Featherweight precision engineered for relentless creation',
     ctaLabel: 'Shop Laptops',
-    image: '/images/laptops.jpg',
+    image: '/hero-cards/laptopjpg.jpg',
+    heroImage: '/hero-cards/laptopjpg.jpg',
     theme: {
       name: 'Space Purple',
       primary: '#7C3AED',
@@ -58,7 +60,8 @@ export const CATEGORIES = [
     headingLine2: 'THE NOISE',
     description: 'Spatial acoustics tuned for studio-grade immersion',
     ctaLabel: 'Shop Headphones',
-    image: '/images/headphones.jpg',
+    image: '/hero-cards/headphone.jpg',
+    heroImage: '/hero-cards/headphone.jpg',
     theme: {
       name: 'Warm Yellow',
       primary: '#F59E0B',
@@ -82,7 +85,8 @@ export const CATEGORIES = [
     headingLine2: 'PERFECT SYNC',
     description: 'Biometric intelligence wrapped in sculpted titanium',
     ctaLabel: 'Shop Smartwatches',
-    image: '/images/smartwatches.jpg',
+    image: '/hero-cards/smartwatchjpg.jpg',
+    heroImage: '/hero-cards/smartwatchjpg.jpg',
     theme: {
       name: 'Green',
       primary: '#10B981',
@@ -106,7 +110,8 @@ export const CATEGORIES = [
     headingLine2: 'EVERY ANGLE',
     description: 'Ultra-thin OLED brilliance for sketching, reading and flow',
     ctaLabel: 'Shop Tablets',
-    image: '/images/tablets.jpg',
+    image: '/hero-cards/tabletjpg.jpg',
+    heroImage: '/hero-cards/tabletjpg.jpg',
     theme: {
       name: 'Lavender',
       primary: '#A78BFA',
@@ -130,7 +135,8 @@ export const CATEGORIES = [
     headingLine2: 'MATTER',
     description: 'Chargers, cables and everything in between',
     ctaLabel: 'Shop Accessories',
-    image: '/images/accessories.jpg',
+    image: '/hero-cards/accessoriesjpg.jpg',
+    heroImage: '/hero-cards/accessoriesjpg.jpg',
     theme: {
       name: 'Cyan',
       primary: '#22D3EE',

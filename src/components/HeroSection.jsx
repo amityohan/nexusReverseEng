@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { CATEGORIES } from '../data/categories';
 import ProductShowcase3D from './ProductShowcase3D';
 import CategoryIndicators from './CategoryIndicators';
@@ -11,12 +12,56 @@ export default function HeroSection({
   onSelectCategory,
   onTogglePause,
   onOpenShop,
+  onNavigate,
 }) {
+  const sectionRef = useRef(null);
   const category = CATEGORIES[activeCategoryIndex];
+
+  // Drive synchronized hero exit transition via CSS custom property (no React re-renders on scroll)
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = null;
+
+    const updateScrollProgress = () => {
+      rafId = null;
+      if (mq.matches) {
+        section.style.setProperty('--hero-scroll', '0');
+        return;
+      }
+
+      const rect = section.getBoundingClientRect();
+      const totalDistance = Math.max(1, rect.height * 0.72);
+      const scrolled = Math.max(0, -rect.top);
+      const progress = Math.min(1, scrolled / totalDistance);
+      section.style.setProperty('--hero-scroll', progress.toFixed(4));
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateScrollProgress);
+      }
+    };
+
+    updateScrollProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    mq.addEventListener('change', updateScrollProgress);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      mq.removeEventListener('change', updateScrollProgress);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <section
       id="hero"
+      ref={sectionRef}
       className="hero-section"
       aria-label="Nexora featured product showcase"
     >
@@ -82,11 +127,12 @@ export default function HeroSection({
                   '--btn-circle': category.theme.buttonCircle,
                   '--btn-arrow': category.theme.buttonArrow,
                 }}
-                onClick={onOpenShop}
+                onClick={() => onNavigate(`/shop/${category.id}`)}
               >
                 <span className="hero-primary-label">{category.ctaLabel}</span>
                 <span className="hero-primary-circle" aria-hidden="true">
                   <svg
+                    className="hero-primary-arrow"
                     width="18"
                     height="18"
                     viewBox="0 0 18 18"

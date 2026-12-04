@@ -1,4 +1,5 @@
 .hero-section {
+  --hero-scroll: 0;
   position: relative;
   min-height: calc(100svh - var(--announcement-height) - var(--navbar-height));
   background-color: var(--bg-deep);
@@ -29,13 +30,16 @@
   gap: clamp(2rem, 4vw, 4.5rem);
 }
 
-/* LEFT COLUMN */
+/* LEFT COLUMN — synchronized scroll exit (fades out & slides upward) */
 .hero-left {
   position: relative;
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  opacity: clamp(0, calc(1 - var(--hero-scroll) * 1.35), 1);
+  transform: translate3d(0, calc(var(--hero-scroll) * -78px), 0);
+  will-change: transform, opacity;
 }
 
 .hero-meta-row {
@@ -49,6 +53,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.82);
+  transform: translate3d(0, calc(var(--hero-scroll) * -18px), 0);
 }
 
 .hero-counter {
@@ -165,7 +170,7 @@
   gap: 1.5rem;
 }
 
-/* Primary pill button matching reference screenshot */
+/* Primary pill button matching reference screenshot + subtle spring hover bounce */
 .hero-primary-btn {
   display: inline-flex;
   align-items: center;
@@ -178,15 +183,54 @@
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
+  box-shadow: 0 0 0 rgba(124, 58, 237, 0);
   transition:
     background-color 0.45s var(--ease-smooth),
-    transform 0.28s var(--ease-out-expo),
-    box-shadow 0.32s ease;
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.38s var(--ease-smooth);
 }
 
 .hero-primary-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.26);
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 30px rgba(124, 58, 237, 0.44),
+    0 0 22px rgba(167, 139, 250, 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-primary-btn:hover {
+    animation: cta-spring-bounce 1.25s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+
+  .hero-primary-btn:hover .hero-primary-arrow {
+    animation: cta-arrow-nudge 1.25s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+}
+
+@keyframes cta-spring-bounce {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  38% {
+    transform: translateY(-7px);
+  }
+  68% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes cta-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(2px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(3px);
+  }
 }
 
 .hero-primary-circle {
@@ -200,11 +244,17 @@
   justify-content: center;
   transition:
     background-color 0.45s var(--ease-smooth),
-    transform 0.32s var(--ease-out-expo);
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.32s ease;
 }
 
 .hero-primary-btn:hover .hero-primary-circle {
-  transform: translateX(3px) scale(1.04);
+  transform: translateX(4px) scale(1.05);
+  box-shadow: 0 0 14px rgba(167, 139, 250, 0.45);
+}
+
+.hero-primary-arrow {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .hero-secondary-link {
@@ -238,6 +288,7 @@
 
 /* =========================================================
    RIGHT SECTION — 3D HOLOGRAPHIC PRODUCT SHOWCASE
+   Synchronized scroll transition: shrinks & pulls upward
    ========================================================= */
 .hero-right {
   position: relative;
@@ -245,6 +296,11 @@
   align-items: center;
   justify-content: center;
   min-height: 440px;
+  transform: translate3d(0, calc(var(--hero-scroll) * -125px), 0);
+  scale: calc(1 - var(--hero-scroll) * 0.32);
+  opacity: clamp(0.18, calc(1 - var(--hero-scroll) * 0.72), 1);
+  transform-origin: center top;
+  will-change: transform, scale, opacity;
 }
 
 .showcase-root {
@@ -278,10 +334,10 @@
   transition: background 0.75s var(--ease-smooth), opacity 0.6s ease;
 }
 
-/* Ambient floating particles */
+/* Dense organic floating ambient particles */
 .showcase-particles {
   position: absolute;
-  inset: 0;
+  inset: -6% -4%;
   pointer-events: none;
   overflow: hidden;
 }
@@ -289,27 +345,67 @@
 .showcase-particle {
   position: absolute;
   border-radius: 50%;
-  background-color: var(--theme-primary);
-  box-shadow: 0 0 10px var(--theme-primary);
-  opacity: 0.45;
+  opacity: var(--p-opacity, 0.48);
+  will-change: transform, opacity;
   transition: background-color 0.7s ease, box-shadow 0.7s ease;
 }
 
+.showcase-particle.tone-accent {
+  background-color: var(--theme-primary);
+  box-shadow: 0 0 10px var(--theme-primary);
+}
+
+.showcase-particle.tone-purple {
+  background-color: var(--purple-electric);
+  box-shadow: 0 0 11px rgba(124, 58, 237, 0.85);
+}
+
+.showcase-particle.tone-lavender {
+  background-color: var(--purple-lavender);
+  box-shadow: 0 0 9px rgba(167, 139, 250, 0.8);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .showcase-particle {
-    animation: particle-drift 6.5s ease-in-out infinite;
+  .showcase-particle.motion-drift {
+    animation: particle-drift 6.8s ease-in-out infinite;
+  }
+
+  .showcase-particle.motion-rise {
+    animation: particle-rise 8s ease-in-out infinite;
   }
 }
 
 @keyframes particle-drift {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(0.9);
-    opacity: 0.2;
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: calc(var(--p-opacity, 0.5) * 0.35);
   }
-  50% {
-    transform: translate3d(6px, -18px, 0) scale(1.25);
-    opacity: 0.68;
+  45% {
+    transform: translate3d(10px, -16px, 0) scale(1.3);
+    opacity: min(1, calc(var(--p-opacity, 0.5) * 1.45));
+  }
+  75% {
+    transform: translate3d(-6px, -8px, 0) scale(1.05);
+    opacity: calc(var(--p-opacity, 0.5) * 0.9);
+  }
+}
+
+@keyframes particle-rise {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--p-opacity, 0.55);
+  }
+  60% {
+    transform: translate3d(-8px, -24px, 0) scale(1.25);
+    opacity: min(1, calc(var(--p-opacity, 0.55) * 1.35));
+  }
+  100% {
+    transform: translate3d(6px, -52px, 0) scale(0.7);
+    opacity: 0;
   }
 }
 
@@ -331,7 +427,7 @@
   height: var(--card-h);
   transform-style: preserve-3d;
   margin-top: -42px;
-  transition: transform 1.05s var(--ease-out-expo);
+  transition: transform 0.72s var(--ease-out-expo);
   will-change: transform;
 }
 
@@ -352,50 +448,71 @@
   height: 100%;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(
-    155deg,
-    rgba(24, 24, 32, 0.92) 0%,
-    rgba(10, 10, 14, 0.96) 100%
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 44%,
+    rgba(16, 16, 22, 0.94) 0%,
+    rgba(6, 6, 9, 0.98) 100%
   );
   border: 1.5px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 24px 54px rgba(0, 0, 0, 0.68),
+    0 24px 54px rgba(0, 0, 0, 0.72),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
   text-align: left;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transform-style: preserve-3d;
+  scale: 0.86;
   transition:
-    opacity 0.65s var(--ease-smooth),
-    border-color 0.5s ease,
-    box-shadow 0.5s ease,
-    filter 0.6s ease,
-    transform 0.55s var(--ease-out-expo);
+    scale 0.65s var(--ease-out-expo),
+    opacity 0.5s var(--ease-smooth),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    filter 0.5s ease,
+    transform 0.3s var(--ease-out-expo);
 }
 
 .holo-card-slot.is-front .holo-card {
+  scale: 1.12;
   opacity: 1;
-  border-color: color-mix(in srgb, var(--card-accent) 72%, rgba(255, 255, 255, 0.35));
+  border-color: color-mix(in srgb, var(--card-accent) 82%, rgba(255, 255, 255, 0.45));
   box-shadow:
-    0 28px 65px rgba(0, 0, 0, 0.78),
-    0 0 34px color-mix(in srgb, var(--card-accent) 32%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    0 34px 76px rgba(0, 0, 0, 0.84),
+    0 0 46px color-mix(in srgb, var(--card-accent) 44%, transparent),
+    0 0 24px rgba(124, 58, 237, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+.holo-card-slot.is-front .holo-card:hover {
+  scale: 1.155;
+  box-shadow:
+    0 38px 82px rgba(0, 0, 0, 0.88),
+    0 0 52px color-mix(in srgb, var(--card-accent) 48%, transparent),
+    0 0 34px rgba(124, 58, 237, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 .holo-card-slot.is-flank .holo-card {
-  opacity: 0.76;
-  border-color: color-mix(in srgb, var(--theme-primary) 52%, rgba(255, 255, 255, 0.14));
-  filter: brightness(0.84);
+  scale: 0.85;
+  opacity: 0.72;
+  border-color: color-mix(in srgb, var(--theme-primary) 46%, rgba(255, 255, 255, 0.14));
+  filter: brightness(0.8);
 }
 
 .holo-card-slot.is-flank .holo-card:hover {
-  opacity: 0.96;
+  scale: 0.91;
+  opacity: 0.98;
   filter: brightness(1);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.78),
+    0 0 30px rgba(124, 58, 237, 0.3);
 }
 
 .holo-card-slot.is-back .holo-card {
-  opacity: 0.22;
-  filter: brightness(0.55);
+  scale: 0.74;
+  opacity: 0.2;
+  filter: brightness(0.5);
   pointer-events: none;
 }
 
@@ -408,35 +525,90 @@
 @keyframes holo-float {
   0%,
   100% {
-    transform: translateY(0px);
+    translate: 0 0;
   }
   50% {
-    transform: translateY(-10px);
+    translate: 0 -10px;
   }
+}
+
+/* Soft holographic backlight aura behind the real product photograph */
+.holo-card-halo {
+  position: absolute;
+  inset: 14% 12% 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--card-accent) 32%, transparent) 0%,
+    transparent 70%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .holo-card-media {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 1;
 }
 
-.holo-card-media img {
+.holo-product-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transform: scale(1);
+  transition: transform 500ms var(--ease-out-expo);
+  will-change: transform;
 }
 
-.holo-card-vignette {
+.holo-card:hover .holo-product-img {
+  transform: scale(1.08);
+}
+
+/* Soft mirrored reflection & ambient shadow above the circular platform */
+.holo-card-reflection-wrap {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 8, 8, 0.42) 0%,
-    rgba(8, 8, 8, 0.04) 36%,
-    rgba(8, 8, 8, 0.16) 64%,
-    rgba(8, 8, 8, 0.88) 100%
+  top: calc(100% + 4px);
+  left: 8%;
+  right: 8%;
+  height: 64px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.holo-card-reflection-img {
+  width: 78%;
+  height: 54px;
+  object-fit: contain;
+  transform: scaleY(-1);
+  opacity: 0.22;
+  filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 90%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 90%);
+}
+
+.holo-card-shadow {
+  position: absolute;
+  top: 6px;
+  width: 82%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.78) 0%,
+    color-mix(in srgb, var(--card-accent) 28%, transparent) 55%,
+    transparent 80%
   );
+  filter: blur(6px);
 }
 
 /* Iridescent holographic shine sweep */
@@ -593,6 +765,9 @@
   justify-content: space-between;
   gap: 2rem;
   padding-top: 0.75rem;
+  opacity: clamp(0, calc(1 - var(--hero-scroll) * 1.45), 1);
+  transform: translate3d(0, calc(var(--hero-scroll) * -28px), 0);
+  will-change: transform, opacity;
 }
 
 .category-indicators-wrap {
